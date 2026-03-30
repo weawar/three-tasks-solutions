@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Домик с использованием CSS</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #87CEEB 0%, #98D8E8 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .ground {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 120px;
+            background: linear-gradient(135deg, #5C9E5E 0%, #2D5A2C 100%);
+            z-index: 1;
+        }
+
+        .house {
+            position: relative;
+            width: 500px;
+            height: 450px;
+            z-index: 10;
+        }
+
+        .house-base {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 320px;
+            background: linear-gradient(135deg, #DEB887 0%, #C9A87C 100%);
+            border-radius: 10px 10px 0 0;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            border: 2px solid #8B5A2B;
+        }
+
+        .house-base::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            background: repeating-linear-gradient(
+                90deg,
+                rgba(0,0,0,0.05) 0px,
+                rgba(0,0,0,0.05) 2px,
+                transparent 2px,
+                transparent 30px
+            );
+            pointer-events: none;
+        }
+
+        .roof {
+            position: absolute;
+            top: -100px;
+            left: -20px;
+            width: 0;
+            height: 0;
+            border-left: 270px solid transparent;
+            border-right: 270px solid transparent;
+            border-bottom: 140px solid #8B4513;
+            z-index: 5;
+        }
+
+        .roof::after {
+            content: '★';
+            position: absolute;
+            top: -85px;
+            left: -10px;
+            font-size: 30px;
+            color: gold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .chimney {
+            position: absolute;
+            top: -70px;
+            left: 320px;
+            width: 60px;
+            height: 100px;
+            background: linear-gradient(135deg, #B22222 0%, #8B3A3A 100%);
+            border-radius: 10px 10px 5px 5px;
+            z-index: 6;
+            box-shadow: 3px 3px 8px rgba(0,0,0,0.2);
+        }
+
+        .chimney::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -5px;
+            right: -5px;
+            height: 20px;
+            background: #696969;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .window {
+            position: absolute;
+            top: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 90px;
+            background: radial-gradient(circle at 30% 30%, #FFE4B5, #FFD700);
+            border-radius: 50%;
+            border: 4px solid #8B4513;
+            z-index: 15;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.1), 0 5px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .window:hover {
+            transform: translateX(-50%) scale(1.05);
+        }
+
+        .window::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #8B4513;
+            transform: translateY(-50%);
+        }
+
+        .window::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            background: #8B4513;
+            transform: translateX(-50%);
+        }
+
+        .door {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 160px;
+            background: linear-gradient(135deg, #8B5A2B 0%, #654321 100%);
+            border-radius: 15px 15px 0 0;
+            border: 2px solid #5D3A1A;
+            z-index: 20;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .door:hover {
+            background: linear-gradient(135deg, #9B6A3B 0%, #754321 100%);
+        }
+
+        .door::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: 15px;
+            width: 12px;
+            height: 12px;
+            background: gold;
+            border-radius: 50%;
+            transform: translateY(-50%);
+            box-shadow: 0 0 5px rgba(0,0,0,0.3);
+        }
+
+        .window-frame {
+            position: absolute;
+            top: 112px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 3px solid #CD853F;
+            z-index: 14;
+            pointer-events: none;
+        }
+
+        .bush {
+            position: absolute;
+            bottom: -15px;
+            width: 80px;
+            height: 50px;
+            background: radial-gradient(ellipse at center, #228B22 0%, #006400 100%);
+            border-radius: 80% 0 80% 0;
+            z-index: 25;
+        }
+
+        .bush-left {
+            left: -40px;
+            transform: rotate(-10deg);
+        }
+
+        .bush-right {
+            right: -40px;
+            transform: rotate(10deg);
+        }
+
+        .cloud {
+            position: fixed;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            z-index: 0;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            50% { transform: translateX(30px) translateY(-15px); }
+        }
+
+        .cloud1 {
+            width: 80px;
+            height: 60px;
+            top: 50px;
+            left: 10%;
+        }
+
+        .cloud2 {
+            width: 100px;
+            height: 75px;
+            top: 120px;
+            right: 10%;
+            animation-duration: 25s;
+        }
+
+        .cloud3 {
+            width: 60px;
+            height: 45px;
+            top: 200px;
+            left: 20%;
+            animation-duration: 18s;
+        }
+
+        .sun {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle at center, #FFD700, #FFA500);
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(255,215,0,0.5);
+            animation: rotate 20s infinite linear;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .sun::before,
+        .sun::after {
+            content: '';
+            position: absolute;
+            background: #FFD700;
+            border-radius: 5px;
+        }
+
+        .sun::before {
+            width: 120px;
+            height: 8px;
+            top: 36px;
+            left: -20px;
+        }
+
+        .sun::after {
+            width: 8px;
+            height: 120px;
+            left: 36px;
+            top: -20px;
+        }
+
+        .grass {
+            position: fixed;
+            bottom: 120px;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: repeating-linear-gradient(
+                90deg,
+                #4CAF50 0px,
+                #4CAF50 20px,
+                #45A049 20px,
+                #45A049 40px
+            );
+            z-index: 2;
+        }
+    </style>
+</head>
+<body>
+    <div class="ground"></div>
+    <div class="grass"></div>
+    
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+    <div class="sun"></div>
+    
+    <div class="house">
+        <div class="roof"></div>
+        <div class="chimney"></div>
+        <div class="house-base">
+            <div class="window-frame"></div>
+            <div class="window"></div>
+            <div class="door"></div>
+        </div>
+        <div class="bush bush-left"></div>
+        <div class="bush bush-right"></div>
+    </div>
+</body>
+</html>
